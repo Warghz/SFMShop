@@ -1108,19 +1108,60 @@ from models import Product, User, Order
 # for i in operations:
 #     whouse.reserve(i[0], i[1])
 
-availeble_products = ["Геймпад", "Калькулятор", "Мышка"]
-try:
-    prod = Product("Ноутбук", -100, 10)
-except ValueError as er:
-    print("Ошибка при создании товара:", er)
+# availeble_products = ["Геймпад", "Калькулятор", "Мышка"]
+# try:
+#     prod = Product("Ноутбук", -100, 10)
+# except ValueError as er:
+#     print("Ошибка при создании товара:", er)
+
+# try:
+#     order = Order("Иван", "Ноутбук", 100, availeble_products)
+#     order.add_product("Веб-камера")
+# except KeyError as er:
+#     print("Ошибка при создании товара:", *er.args)
+
+# try:
+#     user = User("Иван", "testmail")
+# except ValueError as er:
+#     print("Ошибка при создании пользователя", er)
+
+
+# ==================
+# УРОК 19: СОЗДАНИЕ СОБСТВЕННЫХ ИСКЛЮЧЕНИЙ
+# ==================
+
+# Решение задачи от тимлида и Задание 1 - в файлах src/models/exceptions.py и src/models/product.py
+# (проверка в REPL, в журнал не пишем)
+
+from models.exceptions import InsufficientStockError, SFMShopException
+from models.product import Product
+from models.order import Order
+from models.exceptions import (
+    ValidationError, BusinessLogicError, SFMShopException
+)
+
+
+# def process_order(product, amount):
+#     try:
+#         left = product.sell(amount)
+#         print(f"Продано {amount} шт. товара '{product.name}'. Остаток: {left}")
+#     except InsufficientStockError as e:
+#         print("Ошибка склада:", e)
+#     except SFMShopException as e:
+#         print("Ошибка проекта:", e)
 
 try:
-    order = Order("Иван", "Ноутбук", 100, availeble_products)
-    order.add_product("Веб-камера")
-except KeyError as er:
-    print("Ошибка при создании товара:", *er.args)
+    product = Product("Ноутбук", -50000, 10)
+except ValidationError as e:
+    print("Ошибка валидации:", e)
 
 try:
-    user = User("Иван", "testmail")
-except ValueError as er:
-    print("Ошибка при создании пользователя", er)
+    product = Product("Ноутбук", 50000, 10)
+    product.sell(100)
+except BusinessLogicError as e:
+    print("Ошибка бизнес-логики:", e)
+
+try:
+    order = Order("Иван", [])
+except BusinessLogicError as e:
+    print("Ошибка бизнес-логики:", e)
