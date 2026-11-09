@@ -24,7 +24,8 @@ class CardPayment(Payment):
 
 
     def process_payment(self):
-        return f"Оплата картой **** {self.card_number[-4:]}: {self.total} руб."
+        card = str(self.__card_number)
+        return f"Оплата картой **** {card[-4:]}: {self.total} руб."
 
 
 class PayPalPayment(Payment):
@@ -37,3 +38,11 @@ class PayPalPayment(Payment):
     def process_payment(self):
         return f"Оплата PayPal ({self.mail}): {self.total} руб."
         
+payments = [
+    CardPayment(1000, 2200123454347808),
+    PayPalPayment(200, 2200232323535352)
+]
+
+for payment in payments:
+    result = payment.process_payment()
+    print(result)

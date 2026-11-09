@@ -1,10 +1,20 @@
+from exceptions import ValidationError
+
 class User():
     def __init__(self, name, email):
         self.name = name
-        if "@" not in email:
-            raise ValueError("Неверный формат email")
-        self.email = email
+        self._email = email
 
+    @property
+    def email(self):
+        return self._email
+
+    @email.setter
+    def email(self, email):
+        if "@" not in email:
+            raise ValidationError("Неверный формат email")
+
+        self._email = email
 
     def get_info(self):
         return f"Пользователь: {self.name}, Email: {self.email}"
