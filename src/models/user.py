@@ -17,4 +17,4 @@ class User():
         self._email = email
 
     def get_info(self):
-        return f"Пользователь: {self.name}, Email: {self.email}"
+        return f"Пользователь: {self.name}, Email: {self._email}"
